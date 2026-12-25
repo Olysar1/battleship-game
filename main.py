@@ -28,14 +28,21 @@ player_grid = Grid(7, 9, player_area)
 enemy_grid = Grid(7, 9, enemy_area)
 
 while True:
+    mouse_pos = pygame.mouse.get_pos()
+    hovered_cell = player_grid.get_cell_at_position(mouse_pos)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             exit()
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            if player_grid.grid_rect.collidepoint(event.pos):
+                cell = player_grid.get_cell_at_position(event.pos)
+                print(cell)
 
     screen.fill(SCREEN_BG)
 
-    player_grid.draw(screen)
+    player_grid.draw(screen, hovered_cell)
     enemy_grid.draw(screen)
 
     #SHIPYARD - WILL BECOME CLASS
