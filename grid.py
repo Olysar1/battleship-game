@@ -1,4 +1,5 @@
 from cell import Cell
+from ship import Ship
 from pygame import Surface, Rect, draw
 from setup import BOARD_BORDER, GRID_COLOR, BOARD_BG, BOARD_BORDER_RADIUS, BOARD_BORDER_WIDTH, GRID_LINE_WIDTH, HOVER_COLOR
 
@@ -65,3 +66,6 @@ class Grid:
         y = self.grid_rect.top + cell.row * self.cell_size
 
         return Rect(x, y, self.cell_size, self.cell_size)
+
+    def place_ship(ship: Ship, starting_cell: Cell):
+        pass
