@@ -43,6 +43,42 @@ class TestGrid(unittest.TestCase):
 
         self.assertEqual(last_cell.ship, ship)
 
+    def test_place_ship_vertical(self):
+        rect = Rect(30, 90, 450, 350)
+        grid = Grid(9, 7, rect)
+        starting_cell = grid.get_cell(2, 3)
+        ship = Ship(4)
+
+        placement_result = grid.place_ship(ship, starting_cell, Orientation.VERTICAL)
+        self.assertEqual(placement_result, True)
+
+        last_cell = grid.get_cell(5, 3)
+
+        self.assertEqual(last_cell.ship, ship)
+
+    def test_place_ship_overlap(self):
+        FAILED_SHIP_LENGTH = 3
+        FAILED_SHIP_STARTING_ROW = 2
+        FAILED_SHIP_ORIENTATION = Orientation.VERTICAL
+        rect = Rect(30, 90, 450, 350)
+        grid = Grid(9, 7, rect)
+        starting_cell1 = grid.get_cell(3, 3)
+        starting_cell2 = grid.get_cell(FAILED_SHIP_STARTING_ROW, 4)
+        ship1 = Ship(4)
+        ship2 = Ship(FAILED_SHIP_LENGTH)
+
+        placement_result1 = grid.place_ship(ship1, starting_cell1, Orientation.HORIZONTAL)
+        placement_result2 = grid.place_ship(ship2, starting_cell2, FAILED_SHIP_ORIENTATION)
+        
+        self.assertEqual(placement_result2, False)
+        self.assertEqual(ship1.is_placed, True)
+        self.assertEqual(ship2.is_placed, False)
+
+        for n in range(FAILED_SHIP_LENGTH):
+            cell = grid.get_cell(FAILED_SHIP_STARTING_ROW + n, 4)
+            
+            self.assertEqual(cell.has_ship == False or cell.ship is not ship2, True)
+
     def test_place_ship_invalid_orientation(self):
         rect = Rect(30, 90, 450, 350)
         grid = Grid(9, 7, rect)
