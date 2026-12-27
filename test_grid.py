@@ -1,10 +1,11 @@
 from grid import Grid
+from ship import Ship, Orientation
 from pygame import Rect
 import unittest
 
 class TestGrid(unittest.TestCase):
     def test_grid_matrix(self):
-        rect = Rect(0, 0, 600, 400)
+        rect = Rect(30, 90, 450, 350)
         grid = Grid(9, 7, rect)
 
         first_element = grid.get_cell(0, 0)
@@ -28,3 +29,27 @@ class TestGrid(unittest.TestCase):
             grid = Grid(7, 9, rect)
 
         self.assertEqual(str(ve.exception), "area too small")
+
+    def test_place_ship(self):
+        rect = Rect(30, 90, 450, 350)
+        grid = Grid(9, 7, rect)
+        starting_cell = grid.get_cell(2, 3)
+        ship = Ship(4)
+
+        placement_result = grid.place_ship(ship, starting_cell, Orientation.HORIZONTAL)
+        self.assertEqual(placement_result, True)
+
+        last_cell = grid.get_cell(2, 6)
+
+        self.assertEqual(last_cell.ship, ship)
+
+    def test_place_ship_invalid_orientation(self):
+        rect = Rect(30, 90, 450, 350)
+        grid = Grid(9, 7, rect)
+        starting_cell = grid.get_cell(2, 3)
+        ship = Ship(4)
+
+        with self.assertRaises(ValueError) as ve:
+            grid.place_ship(ship, starting_cell, "invalid_orientation")
+
+        self.assertEqual(str(ve.exception), "invalid orientation")

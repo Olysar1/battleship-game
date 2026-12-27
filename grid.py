@@ -1,5 +1,5 @@
 from cell import Cell
-from ship import Ship
+from ship import Ship, Orientation
 from pygame import Surface, Rect, draw
 from setup import BOARD_BORDER, GRID_COLOR, BOARD_BG, BOARD_BORDER_RADIUS, BOARD_BORDER_WIDTH, GRID_LINE_WIDTH, HOVER_COLOR
 
@@ -67,5 +67,36 @@ class Grid:
 
         return Rect(x, y, self.cell_size, self.cell_size)
 
-    def place_ship(ship: Ship, starting_cell: Cell):
-        pass
+    def place_ship(self, ship: Ship, starting_cell: Cell, orientation: Orientation) -> bool:
+        starting_row = starting_cell.row
+        starting_col = starting_cell.col
+        own_starting_cell = self.get_cell(starting_row, starting_col)
+        
+        if not isinstance(orientation, Orientation):
+            raise ValueError("invalid orientation")
+        if ship.is_placed:
+            return False
+        if own_starting_cell is None or own_starting_cell is not starting_cell:
+            return False
+        if (orientation == Orientation.HORIZONTAL and starting_col + ship.length > self.cols_count) or (orientation == Orientation.VERTICAL and starting_row + ship.length > self.rows_count):
+            return False
+
+        cells = []
+        
+        for n in range(ship.length):
+            measured_row = starting_row + n if orientation == Orientation.VERTICAL else starting_row
+            measured_col = starting_col + n if orientation == Orientation.HORIZONTAL else starting_col
+
+            cell = self.get_cell(measured_row, measured_col)
+            
+            if cell.has_ship:
+                return False
+
+            cells.append(cell)
+        
+        for c in cells:
+            c.ship = ship
+
+        ship.occupied_cells = cells
+
+        return True
