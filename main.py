@@ -2,6 +2,8 @@ import pygame
 from sys import exit
 from grid import Grid
 from setup import MAX_FPS, SCREEN_WIDTH, SCREEN_HEIGHT, SCREEN_BG, TEXT_COLOR, BOARD_BORDER, SHIPYARD_BG, SHIPYARD_BORDER_RADIUS, SHIPYARD_BORDER_WIDTH, SHIPYARD_LINE_WIDTH, PANEL_BORDER
+from ship import Ship
+from orientation import Orientation
 
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -27,6 +29,12 @@ shipyard_label_rect = shipyard_label.get_rect(topleft = (shipyard_area.x + 10, s
 player_grid = Grid(7, 9, player_area)
 enemy_grid = Grid(7, 9, enemy_area)
 
+####TESTING SHIP PLACEMENT####
+ship = Ship(3)
+starting_cell = player_grid.get_cell(2, 3)
+player_grid.place_ship(ship, starting_cell, Orientation.HORIZONTAL)
+##############################
+
 while True:
     mouse_pos = pygame.mouse.get_pos()
     hovered_cell = player_grid.get_cell_at_position(mouse_pos)
@@ -42,7 +50,7 @@ while True:
 
     screen.fill(SCREEN_BG)
 
-    player_grid.draw(screen, hovered_cell)
+    player_grid.draw(screen, hovered_cell) 
     enemy_grid.draw(screen)
 
     #SHIPYARD - WILL BECOME CLASS
